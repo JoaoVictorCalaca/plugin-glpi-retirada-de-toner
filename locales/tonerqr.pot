@@ -1,0 +1,434 @@
+# Strings do plugin tonerqr
+msgid ""
+msgstr ""
+"Project-Id-Version: tonerqr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/Config.php
+msgid "Validade do QR (minutos)"
+msgstr ""
+
+#: src/Config.php
+msgid "Validade da reserva (horas)"
+msgstr ""
+
+#: src/Config.php
+msgid "%1$s deve ser um número inteiro entre %2$d e %3$d."
+msgstr ""
+
+#: src/CronTask.php
+msgid "Expira as reservas de toner vencidas e devolve a unidade ao saldo"
+msgstr ""
+
+#: src/CronTask.php
+msgid "%d reserva(s) expirada(s)"
+msgstr ""
+
+#: src/CronTask.php
+msgid "Expira as reservas de toner vencidas"
+msgstr ""
+
+#: src/Profile.php
+msgid "Requisitar toner (criar, ver e cancelar as próprias requisições)"
+msgstr ""
+
+#: src/Profile.php
+msgid "Entregar toner (ler QR, confirmar entrega e ver todas as requisições)"
+msgstr ""
+
+#: src/Profile.php
+msgid "Gerenciar (relatórios, configuração e cancelar qualquer requisição)"
+msgstr ""
+
+#: src/Profile.php
+msgid "Retirada de toner"
+msgstr ""
+
+#: src/Report.php
+msgid "Impressora"
+msgstr ""
+
+#: src/Report.php
+msgid "Setor (entidade)"
+msgstr ""
+
+#: src/Report.php
+msgid "Setor (local)"
+msgstr ""
+
+#: src/Report.php
+msgid "Centro de custo"
+msgstr ""
+
+#: src/Report.php
+msgid "Toner"
+msgstr ""
+
+#: src/Report.php
+msgid "Detalhado (uma linha por entrega)"
+msgstr ""
+
+#: src/Report.php
+msgid "removido"
+msgstr ""
+
+#: src/Report.php
+msgid "removida"
+msgstr ""
+
+#: src/Report.php
+msgid "sem setor"
+msgstr ""
+
+#: src/Report.php
+msgid "sem local"
+msgstr ""
+
+#: src/Report.php
+msgid "sem centro de custo"
+msgstr ""
+
+#: src/Report.php
+msgid "Entregue em"
+msgstr ""
+
+#: src/Report.php
+msgid "Solicitante"
+msgstr ""
+
+#: src/Report.php
+msgid "Entregue por"
+msgstr ""
+
+#: src/Report.php
+msgid "Quantidade entregue"
+msgstr ""
+
+#: src/Report.php
+msgid "Total"
+msgstr ""
+
+#: src/Request.php
+msgid "Relatório de consumo de toner"
+msgstr ""
+
+#: src/Request.php
+msgid "Entrega de toner"
+msgstr ""
+
+#: src/Request.php
+msgid "Reserva válida até"
+msgstr ""
+
+#: src/Request.php
+msgid "Aguardando retirada"
+msgstr ""
+
+#: src/Request.php
+msgid "Entregue"
+msgstr ""
+
+#: src/Request.php
+msgid "Cancelada"
+msgstr ""
+
+#: src/Request.php
+msgid "Expirada"
+msgstr ""
+
+#: src/Request.php
+msgid "Impressora inválida."
+msgstr ""
+
+#: src/Request.php
+msgid "Você não tem acesso a esta impressora."
+msgstr ""
+
+#: src/Request.php
+msgid "Este toner não é compatível com a impressora escolhida."
+msgstr ""
+
+#: src/Request.php
+msgid "O sistema está ocupado. Tente novamente em instantes."
+msgstr ""
+
+#: src/Request.php
+msgid "Você já tem uma requisição pendente para esta impressora e este toner."
+msgstr ""
+
+#: src/Request.php
+msgid "Não há saldo disponível deste toner."
+msgstr ""
+
+#: src/Request.php
+msgid "Não foi possível gravar a requisição."
+msgstr ""
+
+#: src/Request.php
+msgid "Requisição não encontrada."
+msgstr ""
+
+#: src/Request.php
+msgid "Só é possível gerar novo QR para requisição pendente."
+msgstr ""
+
+#: src/Request.php
+msgid "A reserva venceu. Faça uma nova requisição."
+msgstr ""
+
+#: src/Request.php
+msgid "Só é possível cancelar requisição pendente."
+msgstr ""
+
+#: front/config.form.php
+msgid "Configuração salva."
+msgstr ""
+
+#: front/config.form.php
+msgid "Configuração da retirada de toner"
+msgstr ""
+
+#: front/config.form.php
+msgid "Quantidade máxima por requisição"
+msgstr ""
+
+#: front/config.form.php
+msgid "Fixa em 1 nesta versão."
+msgstr ""
+
+#: front/deliver.php
+msgid "QR válido. Confira os dados e confirme a entrega."
+msgstr ""
+
+#: front/deliver.php
+msgid "Assinatura inválida: o QR foi adulterado, está incompleto ou foi substituído por um mais novo. Não entregue."
+msgstr ""
+
+#: front/deliver.php
+msgid "QR expirado. Peça ao solicitante para gerar um novo QR na requisição."
+msgstr ""
+
+#: front/deliver.php
+msgid "Esta requisição já foi entregue. Nenhuma nova baixa de estoque foi feita."
+msgstr ""
+
+#: front/deliver.php
+msgid "Requisição cancelada pelo solicitante. Não entregue."
+msgstr ""
+
+#: front/deliver.php
+msgid "A reserva venceu. O solicitante precisa fazer uma nova requisição."
+msgstr ""
+
+#: front/deliver.php
+msgid "Você não tem permissão para confirmar entregas desta requisição."
+msgstr ""
+
+#: front/deliver.php
+msgid "O solicitante não pode confirmar a própria requisição. Outro almoxarife deve fazê-lo."
+msgstr ""
+
+#: front/deliver.php
+msgid "Confirme o recebimento do toner vazio do mesmo modelo para concluir a troca."
+msgstr ""
+
+#: front/deliver.php
+msgid "Não há saldo físico deste toner no estoque. A entrega não pode ser confirmada."
+msgstr ""
+
+#: front/deliver.php
+msgid "Muitas leituras inválidas seguidas. Aguarde alguns minutos antes de tentar de novo."
+msgstr ""
+
+#: front/deliver.php
+msgid "Não foi possível concluir a entrega. Nada foi alterado; tente novamente."
+msgstr ""
+
+#: front/deliver.php
+msgid "Entrega confirmada e estoque baixado."
+msgstr ""
+
+#: front/deliver.php
+msgid "Entrega não confirmada."
+msgstr ""
+
+#: front/profile.form.php
+msgid "Direitos atualizados."
+msgstr ""
+
+#: front/report.php
+msgid "Entregue a partir de"
+msgstr ""
+
+#: front/report.php
+msgid "Entregue até"
+msgstr ""
+
+#: front/report.php
+msgid "Agrupar por"
+msgstr ""
+
+#: front/report.php
+msgid "Filtrar"
+msgstr ""
+
+#: front/report.php
+msgid "Total de entregas no período: %d"
+msgstr ""
+
+#: front/report.php
+msgid "Exportar CSV"
+msgstr ""
+
+#: front/report.php
+msgid "Nenhuma entrega no período."
+msgstr ""
+
+#: front/request.form.php
+msgid "Requisição criada. Apresente o QR no almoxarifado."
+msgstr ""
+
+#: front/request.form.php
+msgid "Requisição cancelada."
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "A câmera só funciona em página segura (HTTPS). Use o leitor USB ou o campo abaixo."
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Permissão da câmera negada. Libere o acesso à câmera nas configurações do navegador."
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Não foi possível acessar a câmera deste aparelho."
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Aponte a câmera para o QR da requisição."
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "QR lido. Abrindo a requisição…"
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Este QR não é de uma requisição de toner. Continue apontando."
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Ler QR com a câmera"
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Abrir câmera"
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Fechar câmera"
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Ou digite/cole o código do QR (leitor USB)"
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Leia o QR com o leitor ou cole o link"
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "O leitor USB digita o conteúdo do QR e pressiona Enter. Também é possível abrir o QR com a câmera do celular."
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Consultar"
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Requisição de toner"
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Setor"
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Controle do toner"
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "reservado:"
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "limite para alerta:"
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "estoque alvo:"
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Recebi o toner vazio do mesmo modelo (troca obrigatória)"
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Confirmar entrega"
+msgstr ""
+
+#: templates/deliver.html.twig
+msgid "Ler outro QR"
+msgstr ""
+
+#: templates/request.html.twig
+msgid "Nova requisição de toner"
+msgstr ""
+
+#: templates/request.html.twig
+msgid "Escolha primeiro a impressora"
+msgstr ""
+
+#: templates/request.html.twig
+msgid "Observação"
+msgstr ""
+
+#: templates/request.html.twig
+msgid "Requisitar"
+msgstr ""
+
+#: templates/request.html.twig
+msgid "Voltar"
+msgstr ""
+
+#: templates/request.html.twig
+msgid "Escolha o toner"
+msgstr ""
+
+#: templates/request.html.twig
+msgid "Nenhum toner compatível com saldo disponível para esta impressora."
+msgstr ""
+
+#: templates/request.html.twig
+msgid "Validade do QR:"
+msgstr ""
+
+#: templates/request.html.twig
+msgid "Mostre este QR ao almoxarife. Cada QR vale para uma única entrega."
+msgstr ""
+
+#: templates/request.html.twig
+msgid "Não há QR válido no momento. Gere um novo; a reserva continua valendo."
+msgstr ""
+
+#: templates/request.html.twig
+msgid "Gerar novo QR"
+msgstr ""
+
+#: templates/request.html.twig
+msgid "Cancelar esta requisição?"
+msgstr ""
+
+#: templates/request.html.twig
+msgid "Cancelar requisição"
+msgstr ""

@@ -1,0 +1,29 @@
+# GLPI de homologação, mesma versão da produção. NUNCA aponte para o banco de produção.
+# Uso: docker compose up -d   -> http://localhost:8080  (glpi / glpi, depois troque)
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: root_hml
+      MARIADB_DATABASE: glpi
+      MARIADB_USER: glpi
+      MARIADB_PASSWORD: glpi_hml
+    volumes:
+      - dbdata:/var/lib/mysql
+
+  glpi:
+    image: diouxx/glpi
+    depends_on:
+      - db
+    environment:
+      VERSION_GLPI: "10.0.15"
+      TIMEZONE: America/Sao_Paulo
+    ports:
+      - "8080:80"
+    volumes:
+      - glpidata:/var/www/html/glpi
+      - ./:/var/www/html/glpi/plugins/tonerqr
+
+volumes:
+  dbdata:
+  glpidata:

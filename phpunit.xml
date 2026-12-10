@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Rodar dentro do GLPI de homologação (o container usa o banco de teste):
+     docker compose exec -u www-data glpi php plugins/tonerqr/vendor/bin/phpunit -c plugins/tonerqr/phpunit.xml -->
+<phpunit bootstrap="tests/bootstrap.php" colors="true" cacheResult="false">
+    <testsuites>
+        <testsuite name="tonerqr">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

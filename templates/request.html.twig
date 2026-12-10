@@ -1,0 +1,174 @@
+{# Nova requisição e detalhe com QR. Tudo é escapado pelo Twig; só o dropdown de impressora (HTML do núcleo) usa |raw. #}
+<div class="container-fluid" style="max-width: 760px">
+
+{% if mode == 'new' %}
+
+    <form method="post" action="{{ form_url }}" class="card">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <div class="card-header"><h3 class="card-title">{{ __('Nova requisição de toner', 'tonerqr') }}</h3></div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label">{{ __('Impressora', 'tonerqr') }}</label>
+                {{ printer_dropdown|raw }}
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="tonerqr_toner">{{ __('Toner', 'tonerqr') }}</label>
+                <select class="form-select" id="tonerqr_toner" name="cartridgeitems_id" required disabled>
+                    <option value="">{{ __('Escolha primeiro a impressora', 'tonerqr') }}</option>
+                </select>
+                <div class="form-text" id="tonerqr_toner_help"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="tonerqr_comment">{{ __('Observação', 'tonerqr') }}</label>
+                <textarea class="form-control" id="tonerqr_comment" name="comment" rows="2" maxlength="500"></textarea>
+            </div>
+        </div>
+        <div class="card-footer d-flex gap-2">
+            <button type="submit" name="add" value="1" class="btn btn-primary" id="tonerqr_submit" disabled>{{ __('Requisitar', 'tonerqr') }}</button>
+            <a class="btn btn-outline-secondary" href="{{ list_url }}">{{ __('Voltar', 'tonerqr') }}</a>
+        </div>
+    </form>
+
+    <script>
+    (function () {
+        var printer = document.querySelector('select[name=printers_id]');
+        var toner   = document.getElementById('tonerqr_toner');
+        var help    = document.getElementById('tonerqr_toner_help');
+        var submit  = document.getElementById('tonerqr_submit');
+        var url     = {{ ajax_toners|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }};
+        var msgPick = {{ __('Escolha o toner', 'tonerqr')|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }};
+        var msgNone = {{ __('Nenhum toner compatível com saldo disponível para esta impressora.', 'tonerqr')|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }};
+
+        function reset(text) {
+            toner.innerHTML = '';
+            var o = document.createElement('option');
+            o.value = ''; o.textContent = text;
+            toner.appendChild(o);
+            toner.disabled = true;
+            submit.disabled = true;
+            help.textContent = '';
+        }
+
+        function load() {
+            var id = printer.value;
+            if (!id || id === '0') { reset({{ __('Escolha primeiro a impressora', 'tonerqr')|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }}); return; }
+            fetch(url + '?printers_id=' + encodeURIComponent(id), {credentials: 'same-origin'})
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    var list = data.toners || [];
+                    if (!list.length) { reset(msgNone); help.textContent = msgNone; return; }
+                    reset(msgPick);
+                    list.forEach(function (t) {
+                        var o = document.createElement('option');
+                        o.value = t.id;
+                        var L = data.labels || {};
+                        o.textContent = t.name + ' (' + L.total + ' ' + t.total + ' | ' + L['new'] + ' ' + t.available
+                            + ' | ' + L.used + ' ' + t.used + ' | ' + L.worn + ' ' + t.worn + ')';   // textContent: sem HTML
+                        toner.appendChild(o);
+                    });
+                    toner.disabled = false;
+                });
+        }
+
+        $(printer).on('change', load);
+        toner.addEventListener('change', function () { submit.disabled = !toner.value; });
+    })();
+    </script>
+
+{% else %}
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">{{ __('Requisição de toner', 'tonerqr') }} #{{ id }}</h3>
+            <span class="badge bg-{{ status == 'pending' ? 'orange' : (status == 'delivered' ? 'green' : 'secondary') }} ms-auto">{{ status_label }}</span>
+        </div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">{{ __('Solicitante', 'tonerqr') }}</dt><dd class="col-sm-8">{{ requester }}</dd>
+                <dt class="col-sm-4">{{ __('Impressora', 'tonerqr') }}</dt><dd class="col-sm-8">{{ printer }}</dd>
+                <dt class="col-sm-4">{{ __('Toner', 'tonerqr') }}</dt><dd class="col-sm-8">{{ toner }}</dd>
+                <dt class="col-sm-4">{{ __('Reserva válida até', 'tonerqr') }}</dt><dd class="col-sm-8">{{ reserved_until|formatted_datetime }}</dd>
+                {% if delivered_at %}
+                    <dt class="col-sm-4">{{ __('Entregue em', 'tonerqr') }}</dt><dd class="col-sm-8">{{ delivered_at|formatted_datetime }}</dd>
+                {% endif %}
+                {% if comment %}
+                    <dt class="col-sm-4">{{ __('Observação', 'tonerqr') }}</dt><dd class="col-sm-8">{{ comment }}</dd>
+                {% endif %}
+            </dl>
+        </div>
+
+        {% if status == 'pending' and is_owner %}
+        <div class="card-body text-center border-top" id="tonerqr_qrbox">
+            <div id="tonerqr_qr_present" {% if not qr %}style="display:none"{% endif %}>
+                <img id="tonerqr_qr_img" alt="QR" style="width: 280px; height: 280px; background: #fff"
+                     {% if qr %}src="{{ qr.image }}"{% endif %}>
+                <p class="mt-2 mb-0">{{ __('Validade do QR:', 'tonerqr') }} <strong id="tonerqr_countdown" data-remaining="{{ qr ? qr.remaining : 0 }}"></strong></p>
+                <p class="text-muted" style="width: 100%; font-size: .85em">{{ __('Mostre este QR ao almoxarife. Cada QR vale para uma única entrega.', 'tonerqr') }}</p>
+            </div>
+            <div id="tonerqr_qr_expired" class="alert alert-warning" {% if qr %}style="display:none"{% endif %}>
+                {{ __('Não há QR válido no momento. Gere um novo; a reserva continua valendo.', 'tonerqr') }}
+            </div>
+            <div class="text-danger small mb-2" id="tonerqr_error"></div>
+            <button type="button" class="btn btn-primary" id="tonerqr_reissue">{{ __('Gerar novo QR', 'tonerqr') }}</button>
+        </div>
+        {% endif %}
+
+        <div class="card-footer d-flex gap-2">
+            {% if can_act %}
+                <form method="post" action="{{ form_url }}" class="m-0">
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="id" value="{{ id }}">
+                    <button type="submit" name="cancel" value="1" class="btn btn-outline-danger"
+                            onclick="return confirm({{ __('Cancelar esta requisição?', 'tonerqr')|json_encode }});">{{ __('Cancelar requisição', 'tonerqr') }}</button>
+                </form>
+            {% endif %}
+            <a class="btn btn-outline-secondary" href="{{ list_url }}">{{ __('Voltar', 'tonerqr') }}</a>
+        </div>
+    </div>
+
+    {% if status == 'pending' and is_owner %}
+    <script>
+    (function () {
+        var cd      = document.getElementById('tonerqr_countdown');
+        var present = document.getElementById('tonerqr_qr_present');
+        var expired = document.getElementById('tonerqr_qr_expired');
+        var img     = document.getElementById('tonerqr_qr_img');
+        var err     = document.getElementById('tonerqr_error');
+        var remaining = parseInt(cd.getAttribute('data-remaining'), 10) || 0;
+
+        function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
+        function tick() {
+            if (remaining <= 0) {
+                present.style.display = 'none';
+                expired.style.display = '';
+                img.removeAttribute('src');
+                return;
+            }
+            cd.textContent = fmt(remaining);
+            remaining -= 1;
+        }
+        tick();
+        setInterval(tick, 1000);
+
+        document.getElementById('tonerqr_reissue').addEventListener('click', function () {
+            err.textContent = '';
+            // $.ajax: o núcleo acrescenta o cabeçalho X-Glpi-Csrf-Token automaticamente
+            $.ajax({type: 'POST', url: {{ ajax_reissue|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }}, data: {id: {{ id }}}, dataType: 'json'})
+                .done(function (d) {
+                    img.setAttribute('src', d.image);
+                    remaining = d.remaining;
+                    present.style.display = '';
+                    expired.style.display = 'none';
+                    tick();
+                })
+                .fail(function (xhr) {
+                    var m = xhr.responseJSON && xhr.responseJSON.errors ? xhr.responseJSON.errors.join(' ') : 'Erro';
+                    err.textContent = m;
+                });
+        });
+    })();
+    </script>
+    {% endif %}
+
+{% endif %}
+</div>

@@ -1,0 +1,93 @@
+{# Tela do almoxarife. A leitura (GET) só mostra dados; só o botão "Confirmar entrega" (POST + CSRF) baixa o estoque. #}
+<div class="container-fluid" style="max-width: 760px">
+
+{% if mode == 'reader' %}
+
+    {% if blocked %}
+    <div class="alert alert-danger" role="alert">{{ __('Muitas leituras inválidas seguidas. Aguarde alguns minutos antes de tentar de novo.', 'tonerqr') }}</div>
+    {% endif %}
+
+    <div class="card mb-3" id="tonerqr-camera" data-deliver-url="{{ deliver_url }}"
+         data-msg-https="{{ __('A câmera só funciona em página segura (HTTPS). Use o leitor USB ou o campo abaixo.', 'tonerqr') }}"
+         data-msg-denied="{{ __('Permissão da câmera negada. Libere o acesso à câmera nas configurações do navegador.', 'tonerqr') }}"
+         data-msg-nocamera="{{ __('Não foi possível acessar a câmera deste aparelho.', 'tonerqr') }}"
+         data-msg-aim="{{ __('Aponte a câmera para o QR da requisição.', 'tonerqr') }}"
+         data-msg-found="{{ __('QR lido. Abrindo a requisição…', 'tonerqr') }}"
+         data-msg-foreign="{{ __('Este QR não é de uma requisição de toner. Continue apontando.', 'tonerqr') }}">
+        <div class="card-header"><h3 class="card-title">{{ __('Ler QR com a câmera', 'tonerqr') }}</h3></div>
+        <div class="card-body">
+            <video playsinline muted style="width:100%; max-height:60vh; background:#000; border-radius:4px"></video>
+            <div data-role="msg"></div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-primary" data-action="start"><i class="ti ti-camera"></i> {{ __('Abrir câmera', 'tonerqr') }}</button>
+            <button type="button" class="btn btn-outline-secondary" data-action="stop">{{ __('Fechar câmera', 'tonerqr') }}</button>
+        </div>
+    </div>
+    <script src="{{ js_url }}/jsQR.js?v={{ js_version }}"></script>
+    <script src="{{ js_url }}/tonerqr-reader.js?v={{ js_version }}"></script>
+
+    <form method="get" action="{{ deliver_url }}" class="card">
+        <div class="card-header"><h3 class="card-title">{{ __('Entrega de toner', 'tonerqr') }}</h3></div>
+        <div class="card-body">
+            <label class="form-label" for="tonerqr_t">{{ __('Ou digite/cole o código do QR (leitor USB)', 'tonerqr') }}</label>
+            <input type="text" class="form-control" id="tonerqr_t" name="t" autocomplete="off" autofocus
+                   placeholder="{{ __('Leia o QR com o leitor ou cole o link', 'tonerqr') }}">
+            <div class="form-text">{{ __('O leitor USB digita o conteúdo do QR e pressiona Enter. Também é possível abrir o QR com a câmera do celular.', 'tonerqr') }}</div>
+        </div>
+        <div class="card-footer">
+            <button type="submit" class="btn btn-primary">{{ __('Consultar', 'tonerqr') }}</button>
+        </div>
+    </form>
+
+{% else %}
+
+    <div class="alert alert-{{ level }}" role="alert">{{ message }}</div>
+
+    {% if details %}
+    <div class="card mb-3">
+        <div class="card-header"><h3 class="card-title">{{ __('Requisição de toner', 'tonerqr') }} #{{ details.id }}</h3></div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">{{ __('Solicitante', 'tonerqr') }}</dt><dd class="col-sm-8">{{ details.requester }}</dd>
+                <dt class="col-sm-4">{{ __('Impressora', 'tonerqr') }}</dt>
+                <dd class="col-sm-8">{{ details.printer }}{% if details.serial %} <span class="text-muted">({{ details.serial }})</span>{% endif %}</dd>
+                <dt class="col-sm-4">{{ __('Setor', 'tonerqr') }}</dt>
+                <dd class="col-sm-8">{{ details.sector }}{% if details.location %} — {{ details.location }}{% endif %}</dd>
+                <dt class="col-sm-4">{{ __('Toner', 'tonerqr') }}</dt><dd class="col-sm-8">{{ details.toner }}</dd>
+                <dt class="col-sm-4">{{ __('Controle do toner', 'tonerqr') }}</dt>
+                <dd class="col-sm-8">
+                    {{ details.labels.total }}: <strong>{{ details.summary.total }}</strong> |
+                    {{ details.labels.new }}: <strong>{{ details.summary.new }}</strong> |
+                    {{ details.labels.used }}: <strong>{{ details.summary.used }}</strong> |
+                    {{ details.labels.worn }}: <strong>{{ details.summary.worn }}</strong>
+                    <span class="text-muted">({{ __('reservado:', 'tonerqr') }} {{ details.reserved }};
+                    {{ __('limite para alerta:', 'tonerqr') }} {{ details.threshold }};
+                    {{ __('estoque alvo:', 'tonerqr') }} {{ details.target }})</span>
+                </dd>
+                {% if details.delivered_at %}
+                    <dt class="col-sm-4">{{ __('Entregue por', 'tonerqr') }}</dt><dd class="col-sm-8">{{ details.delivered_by }}</dd>
+                    <dt class="col-sm-4">{{ __('Entregue em', 'tonerqr') }}</dt><dd class="col-sm-8">{{ details.delivered_at|formatted_datetime }}</dd>
+                {% endif %}
+            </dl>
+        </div>
+        {% if can_confirm %}
+        <div class="card-footer">
+            <form method="post" action="{{ deliver_url }}" class="m-0">
+                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="t" value="{{ token }}">
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" name="empty_returned" value="1" id="empty_returned" required>
+                    <label class="form-check-label" for="empty_returned">{{ __('Recebi o toner vazio do mesmo modelo (troca obrigatória)', 'tonerqr') }}</label>
+                </div>
+                <button type="submit" name="confirm" value="1" class="btn btn-success btn-lg">{{ __('Confirmar entrega', 'tonerqr') }}</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <a class="btn btn-outline-secondary" href="{{ deliver_url }}">{{ __('Ler outro QR', 'tonerqr') }}</a>
+
+{% endif %}
+</div>

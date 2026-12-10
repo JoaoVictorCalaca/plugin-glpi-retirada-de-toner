@@ -1,0 +1,328 @@
+# Tradução do plugin tonerqr (en_GB)
+msgid ""
+msgstr ""
+"Project-Id-Version: tonerqr\n"
+"Language: en_GB\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Validade do QR (minutos)"
+msgstr "QR validity (minutes)"
+
+msgid "Validade da reserva (horas)"
+msgstr "Reservation validity (hours)"
+
+msgid "%1$s deve ser um número inteiro entre %2$d e %3$d."
+msgstr "%1$s must be a whole number between %2$d and %3$d."
+
+msgid "Expira as reservas de toner vencidas e devolve a unidade ao saldo"
+msgstr "Expires overdue toner reservations and returns the unit to the available balance"
+
+msgid "%d reserva(s) expirada(s)"
+msgstr "%d reservation(s) expired"
+
+msgid "Expira as reservas de toner vencidas"
+msgstr "Expires overdue toner reservations"
+
+msgid "Requisitar toner (criar, ver e cancelar as próprias requisições)"
+msgstr "Request toner (create, view and cancel own requests)"
+
+msgid "Entregar toner (ler QR, confirmar entrega e ver todas as requisições)"
+msgstr "Deliver toner (scan QR, confirm delivery and view all requests)"
+
+msgid "Gerenciar (relatórios, configuração e cancelar qualquer requisição)"
+msgstr "Manage (reports, settings and cancel any request)"
+
+msgid "Retirada de toner"
+msgstr "Toner withdrawal"
+
+msgid "Impressora"
+msgstr "Printer"
+
+msgid "Setor (entidade)"
+msgstr "Department (entity)"
+
+msgid "Setor (local)"
+msgstr "Department (location)"
+
+msgid "Centro de custo"
+msgstr "Cost center"
+
+msgid "Toner"
+msgstr "Toner"
+
+msgid "Detalhado (uma linha por entrega)"
+msgstr "Detailed (one row per delivery)"
+
+msgid "removido"
+msgstr "removed"
+
+msgid "removida"
+msgstr "removed"
+
+msgid "sem setor"
+msgstr "no department"
+
+msgid "sem local"
+msgstr "no location"
+
+msgid "sem centro de custo"
+msgstr "no cost center"
+
+msgid "Entregue em"
+msgstr "Delivered at"
+
+msgid "Solicitante"
+msgstr "Requester"
+
+msgid "Entregue por"
+msgstr "Delivered by"
+
+msgid "Quantidade entregue"
+msgstr "Quantity delivered"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Relatório de consumo de toner"
+msgstr "Toner consumption report"
+
+msgid "Entrega de toner"
+msgstr "Toner delivery"
+
+msgid "Reserva válida até"
+msgstr "Reservation valid until"
+
+msgid "Aguardando retirada"
+msgstr "Awaiting pickup"
+
+msgid "Entregue"
+msgstr "Delivered"
+
+msgid "Cancelada"
+msgstr "Cancelled"
+
+msgid "Expirada"
+msgstr "Expired"
+
+msgid "Impressora inválida."
+msgstr "Invalid printer."
+
+msgid "Você não tem acesso a esta impressora."
+msgstr "You do not have access to this printer."
+
+msgid "Este toner não é compatível com a impressora escolhida."
+msgstr "This toner is not compatible with the selected printer."
+
+msgid "O sistema está ocupado. Tente novamente em instantes."
+msgstr "The system is busy. Please try again in a moment."
+
+msgid "Você já tem uma requisição pendente para esta impressora e este toner."
+msgstr "You already have a pending request for this printer and toner."
+
+msgid "Não há saldo disponível deste toner."
+msgstr "There is no available balance of this toner."
+
+msgid "Não foi possível gravar a requisição."
+msgstr "The request could not be saved."
+
+msgid "Requisição não encontrada."
+msgstr "Request not found."
+
+msgid "Só é possível gerar novo QR para requisição pendente."
+msgstr "A new QR can only be generated for a pending request."
+
+msgid "A reserva venceu. Faça uma nova requisição."
+msgstr "The reservation has expired. Please make a new request."
+
+msgid "Só é possível cancelar requisição pendente."
+msgstr "Only a pending request can be cancelled."
+
+msgid "Configuração salva."
+msgstr "Settings saved."
+
+msgid "Configuração da retirada de toner"
+msgstr "Toner withdrawal settings"
+
+msgid "Quantidade máxima por requisição"
+msgstr "Maximum quantity per request"
+
+msgid "Fixa em 1 nesta versão."
+msgstr "Fixed at 1 in this version."
+
+msgid "QR válido. Confira os dados e confirme a entrega."
+msgstr "Valid QR. Check the details and confirm the delivery."
+
+msgid "Assinatura inválida: o QR foi adulterado, está incompleto ou foi substituído por um mais novo. Não entregue."
+msgstr "Invalid signature: the QR was tampered with, is incomplete or was replaced by a newer one. Do not deliver."
+
+msgid "QR expirado. Peça ao solicitante para gerar um novo QR na requisição."
+msgstr "QR expired. Ask the requester to generate a new QR on the request."
+
+msgid "Esta requisição já foi entregue. Nenhuma nova baixa de estoque foi feita."
+msgstr "This request has already been delivered. No further stock was deducted."
+
+msgid "Requisição cancelada pelo solicitante. Não entregue."
+msgstr "Request cancelled by the requester. Do not deliver."
+
+msgid "A reserva venceu. O solicitante precisa fazer uma nova requisição."
+msgstr "The reservation has expired. The requester must make a new request."
+
+msgid "Você não tem permissão para confirmar entregas desta requisição."
+msgstr "You are not allowed to confirm deliveries for this request."
+
+msgid "O solicitante não pode confirmar a própria requisição. Outro almoxarife deve fazê-lo."
+msgstr "The requester cannot confirm their own request. Another storekeeper must do it."
+
+msgid "Confirme o recebimento do toner vazio do mesmo modelo para concluir a troca."
+msgstr "Confirm receipt of the empty toner of the same model to complete the exchange."
+
+msgid "Não há saldo físico deste toner no estoque. A entrega não pode ser confirmada."
+msgstr "There is no physical stock of this toner. The delivery cannot be confirmed."
+
+msgid "Muitas leituras inválidas seguidas. Aguarde alguns minutos antes de tentar de novo."
+msgstr "Too many invalid scans in a row. Wait a few minutes before trying again."
+
+msgid "Não foi possível concluir a entrega. Nada foi alterado; tente novamente."
+msgstr "The delivery could not be completed. Nothing was changed; please try again."
+
+msgid "Entrega confirmada e estoque baixado."
+msgstr "Delivery confirmed and stock deducted."
+
+msgid "Entrega não confirmada."
+msgstr "Delivery not confirmed."
+
+msgid "Direitos atualizados."
+msgstr "Rights updated."
+
+msgid "Entregue a partir de"
+msgstr "Delivered from"
+
+msgid "Entregue até"
+msgstr "Delivered until"
+
+msgid "Agrupar por"
+msgstr "Group by"
+
+msgid "Filtrar"
+msgstr "Filter"
+
+msgid "Total de entregas no período: %d"
+msgstr "Total deliveries in the period: %d"
+
+msgid "Exportar CSV"
+msgstr "Export CSV"
+
+msgid "Nenhuma entrega no período."
+msgstr "No deliveries in the period."
+
+msgid "Requisição criada. Apresente o QR no almoxarifado."
+msgstr "Request created. Show the QR at the storeroom."
+
+msgid "Requisição cancelada."
+msgstr "Request cancelled."
+
+msgid "A câmera só funciona em página segura (HTTPS). Use o leitor USB ou o campo abaixo."
+msgstr "The camera only works on a secure page (HTTPS). Use the USB reader or the field below."
+
+msgid "Permissão da câmera negada. Libere o acesso à câmera nas configurações do navegador."
+msgstr "Camera permission denied. Allow camera access in the browser settings."
+
+msgid "Não foi possível acessar a câmera deste aparelho."
+msgstr "Could not access this device's camera."
+
+msgid "Aponte a câmera para o QR da requisição."
+msgstr "Point the camera at the request QR."
+
+msgid "QR lido. Abrindo a requisição…"
+msgstr "QR read. Opening the request…"
+
+msgid "Este QR não é de uma requisição de toner. Continue apontando."
+msgstr "This QR is not a toner request. Keep pointing."
+
+msgid "Ler QR com a câmera"
+msgstr "Scan QR with the camera"
+
+msgid "Abrir câmera"
+msgstr "Open camera"
+
+msgid "Fechar câmera"
+msgstr "Close camera"
+
+msgid "Ou digite/cole o código do QR (leitor USB)"
+msgstr "Or type/paste the QR code (USB reader)"
+
+msgid "Leia o QR com o leitor ou cole o link"
+msgstr "Scan the QR with the reader or paste the link"
+
+msgid "O leitor USB digita o conteúdo do QR e pressiona Enter. Também é possível abrir o QR com a câmera do celular."
+msgstr "The USB reader types the QR content and presses Enter. You can also open the QR with the phone camera."
+
+msgid "Consultar"
+msgstr "Look up"
+
+msgid "Requisição de toner"
+msgstr "Toner request"
+
+msgid "Setor"
+msgstr "Department"
+
+msgid "Controle do toner"
+msgstr "Toner control"
+
+msgid "reservado:"
+msgstr "reserved:"
+
+msgid "limite para alerta:"
+msgstr "alarm threshold:"
+
+msgid "estoque alvo:"
+msgstr "target stock:"
+
+msgid "Recebi o toner vazio do mesmo modelo (troca obrigatória)"
+msgstr "I received the empty toner of the same model (mandatory exchange)"
+
+msgid "Confirmar entrega"
+msgstr "Confirm delivery"
+
+msgid "Ler outro QR"
+msgstr "Scan another QR"
+
+msgid "Nova requisição de toner"
+msgstr "New toner request"
+
+msgid "Escolha primeiro a impressora"
+msgstr "Choose the printer first"
+
+msgid "Observação"
+msgstr "Note"
+
+msgid "Requisitar"
+msgstr "Request"
+
+msgid "Voltar"
+msgstr "Back"
+
+msgid "Escolha o toner"
+msgstr "Choose the toner"
+
+msgid "Nenhum toner compatível com saldo disponível para esta impressora."
+msgstr "No compatible toner with an available balance for this printer."
+
+msgid "Validade do QR:"
+msgstr "QR validity:"
+
+msgid "Mostre este QR ao almoxarife. Cada QR vale para uma única entrega."
+msgstr "Show this QR to the storekeeper. Each QR is valid for a single delivery."
+
+msgid "Não há QR válido no momento. Gere um novo; a reserva continua valendo."
+msgstr "There is no valid QR right now. Generate a new one; the reservation is still valid."
+
+msgid "Gerar novo QR"
+msgstr "Generate new QR"
+
+msgid "Cancelar esta requisição?"
+msgstr "Cancel this request?"
+
+msgid "Cancelar requisição"
+msgstr "Cancel request"
