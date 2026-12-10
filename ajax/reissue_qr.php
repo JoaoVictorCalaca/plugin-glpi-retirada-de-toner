@@ -25,6 +25,7 @@ if (!$res['ok']) {
 
 echo json_encode([
     'image'      => $res['qr']['qr'],
+    'url'        => $res['qr']['url'],
     'expires_at' => $res['qr']['expires_at'],
     'remaining'  => max(0, strtotime($res['qr']['expires_at']) - time()),
 ], JSON_UNESCAPED_UNICODE);

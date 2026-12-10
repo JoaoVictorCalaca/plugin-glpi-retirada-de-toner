@@ -77,6 +77,7 @@ if ($id > 0) {
     ) {
         $qr = [
             'image'      => QrService::renderDataUri($cached['url']),
+            'url'        => $cached['url'],
             'expires_at' => $cached['expires_at'],
             'remaining'  => strtotime($cached['expires_at']) - time(),
         ];

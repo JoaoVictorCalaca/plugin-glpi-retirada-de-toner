@@ -103,6 +103,10 @@
                 <img id="tonerqr_qr_img" alt="QR" style="width: 280px; height: 280px; background: #fff"
                      {% if qr %}src="{{ qr.image }}"{% endif %}>
                 <p class="mt-2 mb-0">{{ __('Validade do QR:', 'tonerqr') }} <strong id="tonerqr_countdown" data-remaining="{{ qr ? qr.remaining : 0 }}"></strong></p>
+                <div class="input-group input-group-sm mx-auto my-2" style="max-width: 420px">
+                    <input type="text" class="form-control" id="tonerqr_qr_text" readonly value="{{ qr ? qr.url : '' }}" aria-label="{{ __('Texto do QR', 'tonerqr') }}">
+                    <button type="button" class="btn btn-outline-secondary" id="tonerqr_copy">{{ __('Copiar texto do QR', 'tonerqr') }}</button>
+                </div>
                 <p class="text-muted" style="width: 100%; font-size: .85em">{{ __('Mostre este QR ao almoxarife. Cada QR vale para uma única entrega.', 'tonerqr') }}</p>
             </div>
             <div id="tonerqr_qr_expired" class="alert alert-warning" {% if qr %}style="display:none"{% endif %}>
@@ -134,6 +138,10 @@
         var expired = document.getElementById('tonerqr_qr_expired');
         var img     = document.getElementById('tonerqr_qr_img');
         var err     = document.getElementById('tonerqr_error');
+        var qrText  = document.getElementById('tonerqr_qr_text');
+        var copyBtn = document.getElementById('tonerqr_copy');
+        var copyLbl = copyBtn.textContent;
+        var msgCopied = {{ __('Copiado!', 'tonerqr')|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }};
         var remaining = parseInt(cd.getAttribute('data-remaining'), 10) || 0;
 
         function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
@@ -142,6 +150,7 @@
                 present.style.display = 'none';
                 expired.style.display = '';
                 img.removeAttribute('src');
+                qrText.value = '';
                 return;
             }
             cd.textContent = fmt(remaining);
@@ -150,12 +159,23 @@
         tick();
         setInterval(tick, 1000);
 
+        copyBtn.addEventListener('click', function () {
+            function done() { copyBtn.textContent = msgCopied; setTimeout(function () { copyBtn.textContent = copyLbl; }, 2000); }
+            function fallback() { qrText.select(); try { document.execCommand('copy'); done(); } catch (e) {} }
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(qrText.value).then(done, fallback);
+            } else {
+                fallback();   // HTTP (sem HTTPS ainda): usa seleção + execCommand
+            }
+        });
+
         document.getElementById('tonerqr_reissue').addEventListener('click', function () {
             err.textContent = '';
             // $.ajax: o núcleo acrescenta o cabeçalho X-Glpi-Csrf-Token automaticamente
             $.ajax({type: 'POST', url: {{ ajax_reissue|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }}, data: {id: {{ id }}}, dataType: 'json'})
                 .done(function (d) {
                     img.setAttribute('src', d.image);
+                    qrText.value = d.url;
                     remaining = d.remaining;
                     present.style.display = '';
                     expired.style.display = 'none';

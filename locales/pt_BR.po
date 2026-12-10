@@ -312,6 +312,12 @@ msgstr "Nenhum toner compatível com saldo disponível para esta impressora."
 msgid "Validade do QR:"
 msgstr "Validade do QR:"
 
+msgid "Texto do QR"
+msgstr "Texto do QR"
+
+msgid "Copiar texto do QR"
+msgstr "Copiar texto do QR"
+
 msgid "Mostre este QR ao almoxarife. Cada QR vale para uma única entrega."
 msgstr "Mostre este QR ao almoxarife. Cada QR vale para uma única entrega."
 
@@ -326,3 +332,6 @@ msgstr "Cancelar esta requisição?"
 
 msgid "Cancelar requisição"
 msgstr "Cancelar requisição"
+
+msgid "Copiado!"
+msgstr "Copiado!"

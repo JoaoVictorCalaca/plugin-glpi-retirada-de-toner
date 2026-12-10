@@ -414,6 +414,14 @@ msgid "Validade do QR:"
 msgstr ""
 
 #: templates/request.html.twig
+msgid "Texto do QR"
+msgstr ""
+
+#: templates/request.html.twig
+msgid "Copiar texto do QR"
+msgstr ""
+
+#: templates/request.html.twig
 msgid "Mostre este QR ao almoxarife. Cada QR vale para uma única entrega."
 msgstr ""
 
@@ -431,4 +439,8 @@ msgstr ""
 
 #: templates/request.html.twig
 msgid "Cancelar requisição"
+msgstr ""
+
+#: templates/request.html.twig
+msgid "Copiado!"
 msgstr ""
